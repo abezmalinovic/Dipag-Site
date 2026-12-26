@@ -109,5 +109,12 @@ footer a:hover{color:var(--text)}
   </p>
   <p style="margin-top:12px">© 2026 DIPAG v1.0</p>
 </footer>
+<script>
+// Abierta desde la app Android (?app=1): sin enlaces a la portada, que muestra los planes (política de Pagos de Google Play)
+if(new URLSearchParams(location.search).get('app')==='1'){
+  document.querySelectorAll('a[href="https://dipag.cl"]').forEach(function(a){ a.style.display='none'; });
+  document.querySelectorAll('a[href="/privacidad"],a[href="/terminos"]').forEach(function(a){ a.href += '?app=1'; });
+}
+</script>
 </body>
 </html>
