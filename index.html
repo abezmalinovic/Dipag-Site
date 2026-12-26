@@ -77,6 +77,12 @@ section{padding:100px 24px}
 .step-connector{display:none}
 
 /* ── PLANES ── */
+.hero-regalo{display:inline-block;background:rgba(200,255,0,.08);border:1px solid rgba(200,255,0,.3);border-radius:50px;padding:10px 20px;font-size:14px;color:var(--text);margin:-22px auto 30px;position:relative}
+.hero-regalo strong{color:var(--green)}
+.regalo-box{display:flex;align-items:center;gap:18px;background:rgba(200,255,0,.06);border:1px solid rgba(200,255,0,.3);border-radius:var(--radius);padding:22px 26px;margin-top:40px;max-width:700px}
+.regalo-box .ic{font-size:34px;line-height:1}
+.regalo-box b{display:block;font-size:17px;margin-bottom:4px}
+.regalo-box span{font-size:14px;color:var(--muted);line-height:1.5}
 .plans-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;max-width:700px}
 .plan-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:all .3s}
 .plan-card.featured{background:var(--green);border-color:var(--green)}
@@ -179,6 +185,7 @@ footer{padding:40px 32px;display:flex;align-items:center;justify-content:space-b
   <div class="hero-badge"><span class="live-dot"></span>Ya disponible en Chile</div>
   <h1>Divide la <em>cuenta</em><br>sin dramas</h1>
   <p>Fotografía la boleta, la IA la lee automáticamente. Asigna ítems a cada persona y comparte el resumen por WhatsApp en segundos.</p>
+  <div class="hero-regalo">🎁 Regístrate con <strong>cuenta Premium de regalo</strong>: 3 boletas con todas las opciones, sin tarjeta</div>
   <div class="hero-btns">
     <a href="https://dipag.app" class="btn-hero">📱 Abrir DIPAG <span>→</span></a>
     <a href="#como-funciona" class="btn-hero-ghost">Ver cómo funciona</a>
@@ -227,8 +234,8 @@ footer{padding:40px 32px;display:flex;align-items:center;justify-content:space-b
         <div class="stat-label">promedio para leer una boleta con IA</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">100%</div>
-        <div class="stat-label">gratis para empezar, sin tarjeta</div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">boletas de regalo con tu cuenta Premium, sin tarjeta</div>
       </div>
       <div class="stat-box">
         <div class="stat-num">WhatsApp</div>
@@ -271,23 +278,27 @@ footer{padding:40px 32px;display:flex;align-items:center;justify-content:space-b
 <section id="planes" style="background:var(--bg2)">
   <div class="container">
     <div class="section-label">Planes</div>
-    <div class="section-title">Empieza gratis,<br>escala cuando quieras</div>
+    <div class="section-title">Prueba todo gratis,<br>después tú decides</div>
+    <div class="regalo-box">
+      <div class="ic">🎁</div>
+      <div><b>Partes con una cuenta Premium de regalo</b><span>Incluye 3 boletas con todas las opciones, sin tarjeta. Después sigues gratis con Light o te quedas con Premium.</span></div>
+    </div>
     <div class="plans-wrap">
       <div class="plan-card">
-        <div class="plan-name">Free</div>
+        <div class="plan-name">Light</div>
         <div class="plan-price">$0</div>
-        <div class="plan-period">Para siempre gratis</div>
+        <div class="plan-period">Gratis, después de tus 3 boletas de regalo</div>
         <ul class="plan-features">
           <li>3 escaneos de boleta por mes</li>
           <li>Ingreso manual ilimitado</li>
           <li>División entre comensales</li>
           <li>División de ítems compartidos</li>
           <li>Compartir el resumen por WhatsApp</li>
-          <li>Tus 3 últimas cuentas en el historial</li>
+          <li>Tus 3 últimas cuentas en el historial, más las de regalo</li>
           <li>1 PDF gratis</li>
           <li>1 borrador</li>
           <li class="no" style="color:var(--muted2)">Escaneos ilimitados</li>
-          <li class="no" style="color:var(--muted2)">Links de cobro y quién le paga a quién</li>
+          <li class="no" style="color:var(--muted2)">Links de cobro, sesión por QR y quién le paga a quién</li>
           <li class="no" style="color:var(--muted2)">Historial completo y búsqueda por mes</li>
         </ul>
         <a href="https://dipag.app" class="plan-btn plan-btn-free">Empezar gratis</a>
@@ -301,6 +312,7 @@ footer{padding:40px 32px;display:flex;align-items:center;justify-content:space-b
           <li>Historial completo y búsqueda por mes</li>
           <li>PDF ilimitados</li>
           <li>Link de cobro por comensal</li>
+          <li>Sesión por QR: cada uno marca lo suyo</li>
           <li>Quién le paga a quién</li>
           <li>Boleta completa para quien pagó</li>
           <li>Reenviar links desde el historial</li>
@@ -320,6 +332,14 @@ footer{padding:40px 32px;display:flex;align-items:center;justify-content:space-b
     <div class="section-label">Preguntas frecuentes</div>
     <div class="section-title">Todo lo que necesitas saber</div>
     <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Cómo funciona la cuenta Premium de regalo? <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Al registrarte, tu cuenta es Premium y trae 3 boletas de regalo con todas las opciones, escaneadas o ingresadas a mano. No pedimos tarjeta. Se descuenta una cuando terminas la cuenta o envías un link de cobro; si la foto sale mal, no se descuenta.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Qué pasa cuando uso las 3 boletas? <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Pasas automáticamente a Light, que es gratis: 3 escaneos al mes e ingreso manual ilimitado. No se te cobra nada. Tus 3 boletas de regalo quedan en tu historial con todas sus opciones, y puedes hacerte Premium cuando quieras.</div>
+      </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">¿Necesito instalar una app? <span class="faq-arrow">▾</span></div>
         <div class="faq-a">No necesitas instalar nada desde una tienda para usar la versión web — DIPAG es una Progressive Web App (PWA) que funciona directo desde tu navegador en el celular, y puedes agregarla a tu pantalla de inicio. Si prefieres la app nativa, también está disponible en <a href="https://play.google.com/store/apps/details?id=cl.dipag.dipag" target="_blank" rel="noopener" style="color:var(--green)">Google Play</a> para Android.</div>
@@ -348,7 +368,7 @@ footer{padding:40px 32px;display:flex;align-items:center;justify-content:space-b
 <section class="cta-section">
   <div class="section-label" style="text-align:center">Empieza ahora</div>
   <div class="section-title" style="text-align:center;margin:0 auto 16px">Sin más peleas<br>por la <em style="color:var(--green);font-style:normal">cuenta</em></div>
-  <p style="color:var(--muted);text-align:center;margin:0 auto 40px;max-width:420px;font-size:16px">3 escaneos gratis al mes. Sin tarjeta. Sin instalación.</p>
+  <p style="color:var(--muted);text-align:center;margin:0 auto 40px;max-width:420px;font-size:16px">Cuenta Premium de regalo con 3 boletas. Sin tarjeta. Sin instalación.</p>
   <div style="text-align:center">
     <a href="https://dipag.app" class="btn-hero">Abrir DIPAG gratis →</a>
   </div>

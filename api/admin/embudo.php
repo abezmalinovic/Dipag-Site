@@ -108,6 +108,23 @@ try {
                         GROUP BY e.cuenta) t GROUP BY ult");
     foreach($st->fetchAll(PDO::FETCH_ASSOC) as $r) if(isset($abandono[$r['ult']])) $abandono[$r['ult']] = (int)$r['n'];
 
+    // 9) v2.0.0: 3 boletas Premium de regalo. Estado actual de todos los usuarios (no depende del período).
+    //    Quien ya tuvo una suscripción no recibe la prueba: solo cuenta si usó regalos antes de pagar.
+    $regalo = ['0'=>0,'1'=>0,'2'=>0,'3'=>0,'pagaron'=>0,'fin_visto'=>0,'fin_premium'=>0,'fin_light'=>0];
+    if($db->query("SHOW COLUMNS FROM boletas LIKE 'regalo'")->fetch()){
+        $st = $db->query("SELECT u.id, (SELECT COUNT(*) FROM boletas b WHERE b.usuario_id=u.id AND b.regalo=1) n,
+                                 EXISTS(SELECT 1 FROM suscripciones s WHERE s.usuario_id=u.id) pago
+                          FROM usuarios u WHERE u.id NOT IN ($in)");
+        foreach($st->fetchAll(PDO::FETCH_ASSOC) as $r){
+            $n = min(3, (int)$r['n']);
+            if((int)$r['pago'] && $n===0) continue;
+            $regalo[(string)$n]++;
+            if((int)$r['pago']) $regalo['pagaron']++;
+        }
+        $st = $db->query("SELECT evento, COUNT(DISTINCT usuario_id) u FROM eventos WHERE usuario_id NOT IN ($in) AND evento IN ('prueba_fin_visto','prueba_fin_premium','prueba_fin_light') GROUP BY evento");
+        foreach($st->fetchAll(PDO::FETCH_ASSOC) as $r) $regalo[substr($r['evento'],7)] = (int)$r['u'];
+    }
+
     // 8) Datos generales
     $row = $db->query("SELECT COUNT(*) n, MIN(created_at) desde FROM eventos WHERE usuario_id NOT IN ($in)")->fetch(PDO::FETCH_ASSOC);
 
@@ -120,6 +137,7 @@ try {
         'escaneos'  => $esc,
         'conversion'=> $conv,
         'popups'    => $popups,
+        'regalo'    => $regalo,
         'salidas'   => $salidas,
         'por_dia'   => $porDia,
         'activos'   => $activos,

@@ -250,7 +250,7 @@ function renderOverview(){
     <div class="kpi">
       <div class="kpi-label">Usuarios premium</div>
       <div class="kpi-val" style="color:var(--green)">${fmt(s.premium_activos)}</div>
-      <div class="kpi-sub">${fmt(s.total_usuarios - (s.premium_activos||0))} en plan free</div>
+      <div class="kpi-sub">${fmt(s.total_usuarios - (s.premium_activos||0))} en Light o en prueba</div>
       <div class="kpi-trend up">↑ activos</div>
       <div class="kpi-accent" style="background:var(--green)"></div>
     </div>
@@ -291,7 +291,7 @@ function renderOverview(){
           <div class="donut-leg">
             <div class="donut-dot" style="background:var(--muted2)"></div>
             <div>
-              <div>Free</div>
+              <div>Light / prueba</div>
               <div class="donut-leg-label">${fmt(s.total_usuarios-(s.premium_activos||0))} usuarios</div>
             </div>
             <div class="donut-leg-val" style="color:var(--muted)">${s.total_usuarios>0?Math.round((1-(s.premium_activos||0)/s.total_usuarios)*100):100}%</div>
@@ -310,7 +310,7 @@ function renderOverview(){
           ${(statsData.usuarios_recientes||[]).slice(0,8).map(u=>`
           <tr>
             <td>${esc(u.nombre)||'—'}<br><span style="font-size:11px;color:var(--muted)">${esc(u.email)}</span></td>
-            <td><span class="plan-badge ${u.plan==='premium'?'premium':'free'}">${u.plan==='premium'?'premium':'free'}</span></td>
+            <td><span class="plan-badge ${u.plan==='premium'?'premium':'free'}">${u.plan==='premium'?'premium':'light'}</span></td>
             <td style="color:var(--muted)">${u.total_boletas||0}</td>
             <td style="color:var(--muted);font-size:12px">${fmtDate(u.created_at)}</td>
           </tr>`).join('')}
@@ -344,7 +344,7 @@ function renderUsuarios(){
         <tr>
           <td style="font-weight:500">${esc(u.nombre)||'—'}</td>
           <td style="color:var(--muted);font-size:12px">${esc(u.email)}</td>
-          <td><span class="plan-badge ${u.plan==='premium'?'premium':'free'}">${u.plan==='premium'?'premium':'free'}</span></td>
+          <td><span class="plan-badge ${u.plan==='premium'?'premium':'free'}">${u.plan==='premium'?'premium':'light'}</span></td>
           <td style="color:var(--muted)">${u.total_boletas||0}</td>
           <td style="color:var(--muted);font-size:12px">${fmtDate(u.created_at)}</td>
         </tr>`).join('')}
@@ -384,7 +384,7 @@ function renderIngresos(){
       <div class="ingreso-row"><span class="ingreso-label">ARR proyectado</span><span class="ingreso-amount">${fmtMoney(mrr*12)}</span></div>
       <div class="ingreso-row"><span class="ingreso-label">Precio por suscriptor</span><span class="ingreso-amount">$1.990</span></div>
       <div class="ingreso-row"><span class="ingreso-label">Suscriptores activos</span><span class="ingreso-amount">${fmt(s.premium_activos)}</span></div>
-      <div class="ingreso-row" style="border-bottom:none"><span class="ingreso-label">Conversión free→premium</span><span class="ingreso-amount">${s.total_usuarios>0?Math.round((s.premium_activos||0)/s.total_usuarios*100):0}%</span></div>
+      <div class="ingreso-row" style="border-bottom:none"><span class="ingreso-label">Conversión a Premium</span><span class="ingreso-amount">${s.total_usuarios>0?Math.round((s.premium_activos||0)/s.total_usuarios*100):0}%</span></div>
     </div>
     <div class="card">
       <div class="card-title">Pagos Mercado Pago</div>
@@ -450,6 +450,10 @@ function renderEmbudo(){
   const maxU = Math.max(1,...dias.map(x=>x.usuarios||0));
   const barras = dias.length ? dias.map(x=>`<div class="bar-wrap"><div class="bar-val">${x.usuarios||0}</div><div class="bar" style="height:${Math.max(4,(x.usuarios||0)/maxU*100)}%" title="${x.cuentas||0} cuentas iniciadas"></div><div class="bar-label">${esc(x.dia)}</div></div>`).join('') : '<div style="color:var(--muted);font-size:12px;padding:20px">Sin datos</div>';
   const okEsc = pct(X.ok,X.inicio);
+  // v2.0.0: 3 boletas Premium de regalo
+  const G = d.regalo||{}, gTot = ['0','1','2','3'].reduce((a,k)=>a+(G[k]||0),0);
+  const filasRegalo = [['Aún no usan ninguna','0'],['Usaron 1','1'],['Usaron 2','2'],['Usaron las 3','3']].map(([l,k])=>
+    `<div class="fn-row"><span>${l}</span><div class="fn-track"><div class="fn-fill" style="width:${pct(G[k]||0,gTot)}%"></div></div><span class="fn-num">${n(G[k])}<small>${pct(G[k]||0,gTot)}%</small></span></div>`).join('');
   return `
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
     <span style="font-size:12px;color:var(--muted)">${n(d.total_eventos)} eventos registrados${d.desde_utc?' desde el '+esc(fmtDate(d.desde_utc)):''} · cuentas internas excluidas</span>${sel}
@@ -465,6 +469,15 @@ function renderEmbudo(){
     <div class="card-title">Embudo del flujo <span class="card-badge">cuentas distintas · % sobre las que abrieron ítems</span></div>
     ${filasEmbudo}
     <div class="nota">Cada cuenta es una boleta en curso (un mismo usuario puede tener varias). Pasa el mouse sobre una barra para ver el % respecto al paso anterior.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🎁 Cuenta Premium de regalo (3 boletas) <span class="card-badge">${n(gTot)} usuarios · desde el inicio</span></div>
+    ${filasRegalo}
+    <div class="ingreso-row"><span class="ingreso-label">Vieron el cierre de la prueba</span><span class="ingreso-amount" style="color:var(--text)">${n(G.fin_visto)}</span></div>
+    <div class="ingreso-row"><span class="ingreso-label">&nbsp;&nbsp;· eligieron seguir con Premium / con Light</span><span style="color:var(--muted)">${n(G.fin_premium)} / ${n(G.fin_light)}</span></div>
+    <div class="ingreso-row"><span class="ingreso-label">Usaron regalos y después pagaron</span><span class="ingreso-amount">${n(G.pagaron)}</span></div>
+    <div class="nota">Este cuadro no cambia con el selector de días.</div>
   </div>
 
   <div class="row2">
